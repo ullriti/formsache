@@ -6,7 +6,8 @@
 # `.github/workflows/ci.yml` and compares it with what is promised. In the
 # marker language used here that is 📋, not 🧪 — whether it really publishes,
 # whether the pulled image reports its version and whether no secret is in it,
-# is evidenced only by a green run of the job on `main`.
+# is evidenced only by a green run of the job on `main`. Exception: the 🧪
+# section on pre-releases runs the GitVersion step.
 #
 # **What it is there for anyway.** Three of the four reproductions are
 # otherwise **not runnable here**: they demand a push to `main`, and a
@@ -131,10 +132,59 @@ done
 # Bedingung stünde hinter `latest` irgendwann eine Vorabfassung, die niemand
 # freigegeben hat — genau der Zustand, gegen den das alte Verbot argumentierte
 # und der als einziger davon übrig bleibt.
-if grep -qF 'PreReleaseTag' <<<"$job"; then
-  ok 'eine Vorabfassung bewegt keine Marke'
+#
+# 🧪 Hier wird der GitVersion-Schritt ausgeführt statt gegreppt: ein `grep`
+# nach dem Feldnamen blieb grün, als GitVersion 7 `PreReleaseTag` strich.
+gv_step="$(awk '
+  /^      - id: gitversion$/ { inside = 1; next }
+  inside && /^        run: \|$/ { body = 1; next }
+  inside && body && !/^          / && !/^$/ { exit }
+  inside && body { sub(/^          /, ""); print }' <<<"$job")"
+if [ -z "$gv_step" ]; then
+  bad 'kein run:-Block im GitVersion-Schritt gefunden — die Prüfung misst nichts'
 else
-  bad 'nichts hält Vorabfassungen von latest fern'
+  gv_dir="$(mktemp -d)"
+  trap 'rm -rf "$gv_dir"' EXIT
+  # A fixed owner stands in for the GitHub expression.
+  gv_script="${gv_step//\$\{\{ github.repository_owner \}\}/Example}"
+  # Runs the step with $1 as GitVersion's output. The stub also checks the
+  # GitVersion 7 arguments.
+  run_gv_step() {
+    printf '#!/usr/bin/env bash\n[ "$*" = "--config GitVersion.yml --output json" ] || { echo "unexpected arguments: $*" >&2; exit 64; }\ncat %q\n' "$1" >"$gv_dir/dotnet-gitversion"
+    chmod +x "$gv_dir/dotnet-gitversion"
+    : >"$gv_dir/env"
+    (cd "$gv_dir" && GITVERSION_PATH="$gv_dir" GITHUB_ENV="$gv_dir/env" \
+      bash -euo pipefail -c "$gv_script") >"$gv_dir/log" 2>&1
+  }
+  # Measured with GitVersion 7.0.1 (trimmed).
+  printf '%s' '{"Major":1,"Minor":5,"SemVer":"1.5.5","PreReleaseLabel":"","PreReleaseLabelName":""}' >"$gv_dir/stable.json"
+  printf '%s' '{"Major":1,"Minor":5,"SemVer":"1.5.5-some-branch.1","PreReleaseLabel":"some-branch.1","PreReleaseLabelName":"some-branch"}' >"$gv_dir/pre.json"
+  # Outputs the step must refuse.
+  printf '%s' '{"Major":1,"Minor":5,"SemVer":"1.5.5-some-branch.1","PreReleaseTag":"some-branch.1"}' >"$gv_dir/renamed.json"
+  printf '%s' '{"Major":1,"Minor":5,"SemVer":"1.5.5-some-branch.1","PreReleaseLabel":null}' >"$gv_dir/null.json"
+  printf '%s' '{"Major":1,"Minor":5,"SemVer":"1.5.5-some-branch.1","PreReleaseLabel":""}' >"$gv_dir/contradiction.json"
+
+  if run_gv_step "$gv_dir/stable.json" &&
+    grep -qxF 'APP_ROLLING_TAGS=1 1.5 latest' "$gv_dir/env"; then
+    ok 'eine stabile Fassung bekommt 1, 1.5 und latest'
+  else
+    bad 'eine stabile Fassung bekommt nicht genau 1, 1.5 und latest'
+    cat "$gv_dir/log"
+  fi
+  if run_gv_step "$gv_dir/pre.json" && grep -qxF 'APP_ROLLING_TAGS=' "$gv_dir/env"; then
+    ok 'eine Vorabfassung bewegt keine Marke'
+  else
+    bad 'nichts hält Vorabfassungen von latest fern'
+    cat "$gv_dir/log"
+  fi
+  for case in 'renamed:fehlt PreReleaseLabel' 'null:ist PreReleaseLabel null' \
+    'contradiction:ist PreReleaseLabel leer, die SemVer aber eine Vorabfassung'; do
+    if run_gv_step "$gv_dir/${case%%:*}.json"; then
+      bad "${case#*:}, läuft der Schritt weiter — und hält die Fassung für stabil"
+    else
+      ok "${case#*:}, bricht der Schritt ab, statt zu raten"
+    fi
+  done
 fi
 # Und die Zuordnung wird belegt, nicht behauptet: die Digests in der Registry
 # werden verglichen, nicht die lokalen Kopien.
@@ -289,7 +339,8 @@ fi
 # Und die andere Hälfte steht wirklich in GitVersion.yml: ohne
 # `ContinuousDeployment` wäre jeder Commit auf `main` eine Vorabfassung, der
 # Tag hieße `v1.0.1-3` und keine rollende Marke bewegte sich je.
-if grep -A 2 -E '^  main:$' "$ROOT/GitVersion.yml" | grep -qF 'mode: ContinuousDeployment'; then
+# Vier Leerzeichen: unter `calculation.branches` (GitVersion 7).
+if grep -A 2 -E '^    main:$' "$ROOT/GitVersion.yml" | grep -qF 'mode: ContinuousDeployment'; then
   ok 'main steht in GitVersion.yml auf ContinuousDeployment'
 else
   bad 'main ist keine stabile Fassung — latest, x und x.y entstünden nie'

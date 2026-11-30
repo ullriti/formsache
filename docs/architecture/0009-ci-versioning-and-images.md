@@ -207,7 +207,8 @@ der billige Rückfallweg existiert dann nicht, und die Produktionsgestalt
   `latest` nicht ausdrücken und ein festgenageltes `1.4.2` nicht mitgehen kann.
 
   ⚠️ **Nur auf einer stabilen Fassung.** Eine Vorabfassung (GitVersions
-  `PreReleaseTag` ist gesetzt) bewegt keine dieser drei Marken — sonst stünde
+  `PreReleaseLabel` ist gesetzt, bis GitVersion 6 hieß das Feld
+  `PreReleaseTag`) bewegt keine dieser drei Marken — sonst stünde
   hinter `latest` ein Stand, den niemand freigegeben hat. Belegt wird die
   Zuordnung im selben Lauf: der Schritt *Die rollenden Marken zeigen auf
   dieselbe Fassung* vergleicht die **Digests in der Registry**, nicht die
@@ -361,6 +362,14 @@ nur `[Unreleased]` als kuratierte Liste dessen, was der Rede wert ist — sie is
 damit kein Abbild der Fassungsfolge. Wer das ändern will, muss den Abschnitt im
 `publish`-Job aus den Commits erzeugen; entschieden ist das hier **nicht**.
 
-Details: `GitVersion.yml` (`branches.main`), `.github/workflows/ci.yml`
+Details: `GitVersion.yml` (`calculation.branches.main`), `.github/workflows/ci.yml`
 (`publish`, letzter Schritt), `scripts/tests/publish-job.test.sh`
 (Abschnitt „Die Fassung wird als Tag zurückgeschrieben").
+
+## Nachtrag 2026-11-30: GitVersion 7
+
+Mit `gittools/actions` v5 läuft GitVersion 7.0.x (braucht .NET 10). Die
+Entscheidungen oben bleiben. `GitVersion.yml` steht im verschachtelten Layout,
+die CLI nimmt `--config`/`--output`. `PreReleaseTag` heißt jetzt
+`PreReleaseLabel`. Fehlt das Feld, bricht `publish` ab, statt die Fassung für
+stabil zu halten.

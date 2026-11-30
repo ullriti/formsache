@@ -516,22 +516,28 @@ jobs:
       # into this one — but this job was its only consumer, so the extra job
       # (and the coordination it required) bought nothing. It moved here as
       # plain steps instead.
-      - uses: gittools/actions/gitversion/setup@v4.7.0
+      # gittools/actions v5 needs the .NET 10 SDK.
+      - uses: actions/setup-dotnet@v6
         if: steps.docs-only.outputs.docs_only != 'true'
         with:
-          versionSpec: '6.x'
+          dotnet-version: '10.0.x'
+      # Actions v5 supports exactly GitVersion 7.0.x.
+      - uses: gittools/actions/gitversion/setup@v5.0.0
+        if: steps.docs-only.outputs.docs_only != 'true'
+        with:
+          versionSpec: '7.0.x'
       # The tool itself rather than `gitversion/execute`. That action calls the
       # same binary with `/l console`, which writes GitVersion's log lines into
       # the stream it then parses as JSON — one warning from the tool and the
       # step dies with "Expected property name or '}' in JSON at position 1",
-      # saying nothing about the actual problem. Observed on this repository;
-      # the identical call without `/l console` printed clean JSON in the very
-      # same job.
+      # saying nothing about the actual problem. Observed on this repository
+      # with Actions v4; the identical call without `/l console` printed clean
+      # JSON in the very same job.
       - id: gitversion
         name: GitVersion
         if: steps.docs-only.outputs.docs_only != 'true'
         run: |
-          "$GITVERSION_PATH/dotnet-gitversion" /config GitVersion.yml /output json \
+          "$GITVERSION_PATH/dotnet-gitversion" --config GitVersion.yml --output json \
             > gitversion.json
           cat gitversion.json
           semver="$(jq -r .SemVer gitversion.json)"
@@ -1161,18 +1167,22 @@ jobs:
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
-      - uses: gittools/actions/gitversion/setup@v4.7.0
+      # Same as in `stack`.
+      - uses: actions/setup-dotnet@v6
         if: steps.docs-only.outputs.docs_only != 'true'
         with:
-          versionSpec: '6.x'
+          dotnet-version: '10.0.x'
+      - uses: gittools/actions/gitversion/setup@v5.0.0
+        if: steps.docs-only.outputs.docs_only != 'true'
+        with:
+          versionSpec: '7.0.x'
       # Word for word the same as in the `stack` job, for the same reason
-      # (see there): the tool itself instead of `gitversion/execute`, because
-      # its `/l console` writes log lines into the stream it reads as JSON.
+      # (see there): the tool itself instead of `gitversion/execute`.
       - id: gitversion
         name: GitVersion
         if: steps.docs-only.outputs.docs_only != 'true'
         run: |
-          "$GITVERSION_PATH/dotnet-gitversion" /config GitVersion.yml /output json \
+          "$GITVERSION_PATH/dotnet-gitversion" --config GitVersion.yml --output json \
             > gitversion.json
           semver="$(jq -r .SemVer gitversion.json)"
           case "$semver" in
@@ -1184,13 +1194,27 @@ jobs:
           # ever move onto a **stable** version: a pre-release
           # (`1.2.0-something.4`) that took `latest` with it would put a state
           # nobody released behind the tag the production file falls back to.
-          # `PreReleaseTag` is GitVersion's own answer to that question and is
-          # empty exactly for a release build; the job runs only on `main`
+          # `PreReleaseLabel` is GitVersion's own answer to that question and
+          # is empty exactly for a release build; the job runs only on `main`
           # anyway, so this is the second lock and not the only one.
+          #
+          # ⚠️ Fail rather than guess "stable": a missing or `null` field (7
+          # renamed 6's `PreReleaseTag`) or an empty label on a SemVer with
+          # `-` stops the job.
           major="$(jq -r .Major gitversion.json)"
           minor="$(jq -r .Minor gitversion.json)"
-          prerelease="$(jq -r '.PreReleaseTag // ""' gitversion.json)"
-          if [ -z "$prerelease" ] || [ "$prerelease" = 'null' ]; then
+          if ! jq -e '.PreReleaseLabel | type == "string"' gitversion.json > /dev/null; then
+            echo "::error::GitVersion lieferte kein PreReleaseLabel - Vorab oder stabil ist unklar"
+            exit 1
+          fi
+          prerelease="$(jq -r '.PreReleaseLabel' gitversion.json)"
+          case "$prerelease:$semver" in
+            :*-*)
+              echo "::error::$semver hat ein leeres PreReleaseLabel, ist aber eine Vorabfassung"
+              exit 1
+              ;;
+          esac
+          if [ -z "$prerelease" ]; then
             echo "APP_ROLLING_TAGS=$major $major.$minor latest" >> "$GITHUB_ENV"
           else
             echo "::notice::$semver ist eine Vorabfassung - keine rollenden Marken"

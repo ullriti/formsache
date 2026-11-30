@@ -364,6 +364,8 @@ Beim Ändern der Pipeline:
   Binary direkt auf.
 - Die `feature`-Regex in `GitVersion.yml` braucht ihre `BranchName`-Gruppe,
   sonst heißt die Version wörtlich `0.1.0-{BranchName}.1`.
+- `gittools/actions` und GitVersion nur gemeinsam heben: v5 gehört zu
+  GitVersion 7.0.x (ADR-0009, Nachtrag).
 - `Timed out waiting … from config.webServer` hat zwei Ursachen: ein kalter
   Build (der CI-Job baut deshalb vorher) oder die Adressfamilie — Vites
   Vorgabe-Host `localhost` bindet an `::1`, Playwright fragt `127.0.0.1`.

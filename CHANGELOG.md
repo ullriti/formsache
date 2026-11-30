@@ -83,6 +83,9 @@ Kategorien je Eintrag: **Added** · **Changed** · **Deprecated** · **Removed**
 
 ### Changed
 
+- **Versionierung auf GitVersion 7** (`gittools/actions` v5). Die Versionen
+  bleiben dieselben (ADR-0009, Nachtrag).
+
 - **Die Warteschlangen-Karte der Überwachung meldet jetzt auch gescheiterte
   Nachrichten.** Ihre Ampel hing allein am Alter der ältesten wartenden Zeile;
   über „Nachrichten scheitern" kam eine Mail, während die Karte grün blieb. Alle
