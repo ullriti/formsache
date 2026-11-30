@@ -516,16 +516,12 @@ jobs:
       # into this one — but this job was its only consumer, so the extra job
       # (and the coordination it required) bought nothing. It moved here as
       # plain steps instead.
-      # gittools/actions v5 installs the tool's `net10.0` build and expects
-      # the .NET 10 SDK to be there already — the runner image's preinstalled
-      # SDKs are not a contract, so it is installed explicitly.
+      # gittools/actions v5 needs the .NET 10 SDK.
       - uses: actions/setup-dotnet@v6
         if: steps.docs-only.outputs.docs_only != 'true'
         with:
           dotnet-version: '10.0.x'
-      # Actions v5 accepts exactly GitVersion `>=7.0.0 <7.1.0`; `7.0.x` is the
-      # whole supported range. The next minor needs a new Actions release, so
-      # it cannot drift in silently.
+      # Actions v5 supports exactly GitVersion 7.0.x.
       - uses: gittools/actions/gitversion/setup@v5.0.0
         if: steps.docs-only.outputs.docs_only != 'true'
         with:
@@ -536,12 +532,7 @@ jobs:
       # step dies with "Expected property name or '}' in JSON at position 1",
       # saying nothing about the actual problem. Observed on this repository
       # with Actions v4; the identical call without `/l console` printed clean
-      # JSON in the very same job. Actions v5 (source of `v5.0.0`) writes the
-      # JSON to a file instead, so that reason may be gone — the direct call
-      # stays anyway: it works, and it keeps the checks below in our hands.
-      #
-      # GitVersion 7 takes POSIX arguments only (`--config`, `--output`); the
-      # old `/config` and `/output` switches are gone.
+      # JSON in the very same job.
       - id: gitversion
         name: GitVersion
         if: steps.docs-only.outputs.docs_only != 'true'
@@ -1176,7 +1167,7 @@ jobs:
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
-      # Same two steps as in `stack` (see there for the why).
+      # Same as in `stack`.
       - uses: actions/setup-dotnet@v6
         if: steps.docs-only.outputs.docs_only != 'true'
         with:
@@ -1207,16 +1198,9 @@ jobs:
           # is empty exactly for a release build; the job runs only on `main`
           # anyway, so this is the second lock and not the only one.
           #
-          # ⚠️ **A missing field must fail, not read as "stable".** GitVersion 7
-          # shifted the names: 6's `PreReleaseTag` (`some-branch.1`) is 7's
-          # `PreReleaseLabel`, 6's `PreReleaseLabel` (`some-branch`) is 7's
-          # `PreReleaseLabelName`, and the old `PreReleaseTag` key is gone —
-          # measured with 7.0.1. A lookup with a `// ""` fallback on the old
-          # name would have turned every pre-release into a stable version and
-          # moved `latest`, `x` and `x.y` onto it. Hence: the field must be a
-          # string (absent or `null` stops the job), and an empty label must
-          # agree with the SemVer itself — a `-` in it is a pre-release,
-          # whatever the field says.
+          # ⚠️ Fail rather than guess "stable": a missing or `null` field (7
+          # renamed 6's `PreReleaseTag`) or an empty label on a SemVer with
+          # `-` stops the job.
           major="$(jq -r .Major gitversion.json)"
           minor="$(jq -r .Minor gitversion.json)"
           if ! jq -e '.PreReleaseLabel | type == "string"' gitversion.json > /dev/null; then

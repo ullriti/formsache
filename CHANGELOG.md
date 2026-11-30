@@ -83,12 +83,8 @@ Kategorien je Eintrag: **Added** · **Changed** · **Deprecated** · **Removed**
 
 ### Changed
 
-- **Versionierung auf GitVersion 7.** Die Pipeline nutzt `gittools/actions` v5
-  mit GitVersion 7.0.x und dem .NET 10 SDK. `GitVersion.yml` steht im neuen,
-  verschachtelten Layout. Die berechneten Versionen bleiben dieselben. Der
-  `publish`-Job liest das Feld `PreReleaseLabel` (in GitVersion 6
-  `PreReleaseTag`) und bricht ab, wenn es fehlt, statt eine Vorabfassung als stabil zu veröffentlichen
-  (ADR-0009, Nachtrag).
+- **Versionierung auf GitVersion 7** (`gittools/actions` v5). Die Versionen
+  bleiben dieselben (ADR-0009, Nachtrag).
 
 - **Die Warteschlangen-Karte der Überwachung meldet jetzt auch gescheiterte
   Nachrichten.** Ihre Ampel hing allein am Alter der ältesten wartenden Zeile;

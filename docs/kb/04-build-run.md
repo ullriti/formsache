@@ -364,13 +364,8 @@ Beim Ändern der Pipeline:
   Binary direkt auf.
 - Die `feature`-Regex in `GitVersion.yml` braucht ihre `BranchName`-Gruppe,
   sonst heißt die Version wörtlich `0.1.0-{BranchName}.1`.
-- **GitVersion 7.0.x mit `gittools/actions` v5**, beides gehört zusammen. Jede
-  Actions-Major-Version deckt genau eine GitVersion-Reihe ab, ein Bump der
-  einen braucht also fast immer die andere. 7 verlangt das .NET 10 SDK, das
-  verschachtelte Layout in `GitVersion.yml` (Prüfung:
-  `dotnet-gitversion config validate --config GitVersion.yml`) und
-  POSIX-Argumente. Das Vorabfassungs-Feld heißt `PreReleaseLabel` (ADR-0009,
-  Nachtrag).
+- `gittools/actions` und GitVersion nur gemeinsam heben: v5 gehört zu
+  GitVersion 7.0.x (ADR-0009, Nachtrag).
 - `Timed out waiting … from config.webServer` hat zwei Ursachen: ein kalter
   Build (der CI-Job baut deshalb vorher) oder die Adressfamilie — Vites
   Vorgabe-Host `localhost` bindet an `::1`, Playwright fragt `127.0.0.1`.

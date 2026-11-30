@@ -368,23 +368,8 @@ Details: `GitVersion.yml` (`calculation.branches.main`), `.github/workflows/ci.y
 
 ## Nachtrag 2026-11-30: GitVersion 7
 
-`gittools/actions` v5 akzeptiert nur GitVersion `>=7.0.0 <7.1.0`. Der Wechsel
-von 6.x auf 7.0.x lässt die Entscheidungen oben unberührt. Mitziehen mussten
-vier Dinge:
-
-- **Konfiguration:** `GitVersion.yml` steht im verschachtelten Layout
-  (`calculation:`). Das flache Layout von GitVersion 6 weist 7 ab.
-- **CLI:** POSIX-Argumente (`--config`, `--output json`) statt `/config` und
-  `/output`.
-- **Ausgabe:** Die Namen sind verschoben. 6s `PreReleaseTag` heißt jetzt
-  `PreReleaseLabel`, 6s `PreReleaseLabel` heißt `PreReleaseLabelName`, und der
-  alte Schlüssel `PreReleaseTag` fehlt ganz. Der `publish`-Job las `.PreReleaseTag // ""`, mit 7 wäre
-  also **jede Vorabfassung als stabil durchgegangen**. Er bricht jetzt ab, wenn
-  das Feld fehlt oder `null` ist oder einer SemVer mit `-` widerspricht. `publish-job.test.sh` führt den Schritt
-  dafür gegen gemessene 7.0.1-Ausgaben aus, statt nach dem Feldnamen zu greppen.
-- **Laufzeit:** Die Action installiert das `net10.0`-Build des Tools, die
-  Pipeline richtet deshalb das .NET 10 SDK per `actions/setup-dotnet` ein.
-
-Gemessen mit 6.8.2 und 7.0.1 auf diesem Repository: `main` am Tag `v1.5.4`,
-danach `fix:` und `feat:`, `claude/…` und `fix/…` liefern bei beiden Versionen
-dieselbe `SemVer`.
+Mit `gittools/actions` v5 läuft GitVersion 7.0.x (braucht .NET 10). Die
+Entscheidungen oben bleiben. `GitVersion.yml` steht im verschachtelten Layout,
+die CLI nimmt `--config`/`--output`. `PreReleaseTag` heißt jetzt
+`PreReleaseLabel`. Fehlt das Feld, bricht `publish` ab, statt die Fassung für
+stabil zu halten.
