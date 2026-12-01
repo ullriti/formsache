@@ -56,11 +56,16 @@ function authorizationUrl(
 
 /** The browser's half: fill in the provider's form and submit it. */
 async function submitSignInForm(idp: FakeIdp, url: string): Promise<Response> {
-  const body = new URLSearchParams({
+  // Typed as a record on purpose: passed inline, the literal is checked
+  // against URLSearchParams' `string | Record<…>` init union, and
+  // typescript-eslint's no-deprecated then mistakes the `sub` key for the
+  // deprecated `String.prototype.sub`.
+  const fields: Record<string, string> = {
     request: new URL(url).search.replace(/^\?/u, ''),
     sub: 'a-1',
     email: 'a-1@example.invalid',
-  });
+  };
+  const body = new URLSearchParams(fields);
   return fetch(`${idp.origin}/authorize`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },

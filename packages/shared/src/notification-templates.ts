@@ -226,7 +226,7 @@ export const notificationTemplatesDocumentSchema = z
     (templates) =>
       new Set(templates.map((template) => template.id)).size ===
       templates.length,
-    { message: 'Jede Vorlage braucht eine eigene id.' },
+    { error: 'Jede Vorlage braucht eine eigene id.' },
   );
 
 /**

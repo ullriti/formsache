@@ -201,16 +201,16 @@ export const fileNameSchema = z
   .string()
   .transform((value) => value.normalize('NFC'))
   .refine((value) => value.length >= 1 && value.length <= FILE_NAME_MAX, {
-    message: `Der Dateiname muss zwischen 1 und ${String(FILE_NAME_MAX)} Zeichen lang sein.`,
+    error: `Der Dateiname muss zwischen 1 und ${String(FILE_NAME_MAX)} Zeichen lang sein.`,
   })
   .refine((value) => !CONTROL_CHARACTERS.test(value), {
-    message: 'Der Dateiname enthält Steuerzeichen.',
+    error: 'Der Dateiname enthält Steuerzeichen.',
   })
   .refine((value) => !value.includes('/') && !value.includes('\\'), {
-    message: 'Der Dateiname darf keine Pfadtrenner enthalten.',
+    error: 'Der Dateiname darf keine Pfadtrenner enthalten.',
   })
   .refine((value) => value !== '.' && value !== '..', {
-    message: 'Der Dateiname ist kein Name.',
+    error: 'Der Dateiname ist kein Name.',
   });
 
 /**

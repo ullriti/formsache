@@ -244,7 +244,7 @@ export const tenantBrandingWriteSchema = z.strictObject({
     .trim()
     .min(1)
     .max(200)
-    .refine(isSingleLineText, { message: SINGLE_LINE_TEXT_MESSAGE }),
+    .refine(isSingleLineText, { error: SINGLE_LINE_TEXT_MESSAGE }),
   /**
    * `null` for an organisation that shows its name instead of a logo.
    *

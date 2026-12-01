@@ -67,7 +67,7 @@ export const baseUrlSchema = z
   .string()
   .min(1)
   .refine((raw) => normaliseBaseUrl(raw) !== null, {
-    message:
+    error:
       'must be an absolute http(s) base URL without query or fragment, e.g. https://formulare.example.org',
   })
   .transform((raw) => {

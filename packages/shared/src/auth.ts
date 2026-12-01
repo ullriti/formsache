@@ -409,7 +409,7 @@ export const personNameSchema = z
   .trim()
   .min(1)
   .max(120)
-  .refine(isSingleLineText, { message: SINGLE_LINE_TEXT_MESSAGE });
+  .refine(isSingleLineText, { error: SINGLE_LINE_TEXT_MESSAGE });
 
 export const profileUpdateSchema = z.strictObject({
   name: personNameSchema,
