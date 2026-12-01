@@ -501,7 +501,7 @@ export const notificationTriggersInputSchema = z
   // a number changed here as well.
   .max(notificationTriggerInputSchema.options.length)
   .refine((triggers) => new Set(triggers).size === triggers.length, {
-    message: 'Ein Auslöser darf nur einmal vorkommen.',
+    error: 'Ein Auslöser darf nur einmal vorkommen.',
   });
 
 export const mailFormatSchema = z.enum(['html', 'text']);

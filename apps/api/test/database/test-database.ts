@@ -49,7 +49,7 @@ const postgresUrlSchema = z.url().refine(
     const protocol = URL.parse(value)?.protocol;
     return protocol === 'postgres:' || protocol === 'postgresql:';
   },
-  { message: 'must be a postgres:// or postgresql:// URL' },
+  { error: 'must be a postgres:// or postgresql:// URL' },
 );
 
 const testDatabaseEnvSchema = z.object({

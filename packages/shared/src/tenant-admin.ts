@@ -197,7 +197,7 @@ export const oidcConfigWriteSchema = z
       .trim()
       .min(1)
       .max(80)
-      .refine(isSingleLineText, { message: SINGLE_LINE_TEXT_MESSAGE })
+      .refine(isSingleLineText, { error: SINGLE_LINE_TEXT_MESSAGE })
       .nullable(),
     clientSecret: z.string().min(1).max(1024).nullable().optional(),
   })
@@ -947,7 +947,7 @@ export const tenantCreateSchema = z.strictObject({
     .trim()
     .min(1)
     .max(120)
-    .refine(isSingleLineText, { message: SINGLE_LINE_TEXT_MESSAGE }),
+    .refine(isSingleLineText, { error: SINGLE_LINE_TEXT_MESSAGE }),
   /**
    * The first administrator account — or `null` for „ich selbst".
    *

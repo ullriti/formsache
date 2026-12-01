@@ -161,7 +161,7 @@ export class MistralFormGenerator extends AiFormGenerator {
   async resolveModel(signal: AbortSignal): Promise<string | null> {
     try {
       const list = await withinDeadline(
-        this.client.models.list(undefined, { fetchOptions: { signal } }),
+        this.client.models.list(undefined, { signal }),
         signal,
       );
       return pinnedMistralModelInList(list, this.model);

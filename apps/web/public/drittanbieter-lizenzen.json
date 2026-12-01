@@ -225,7 +225,7 @@
   "packages": [
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.11.0",
+      "version": "1.14.0",
       "spdx": "Apache-2.0",
       "author": "Anthropic",
       "homepage": "https://github.com/anthropics/anthropic-sdk-typescript#readme",
@@ -321,7 +321,7 @@
     },
     {
       "name": "@nestjs/common",
-      "version": "12.6.0",
+      "version": "12.6.3",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -329,7 +329,7 @@
     },
     {
       "name": "@nestjs/core",
-      "version": "12.6.0",
+      "version": "12.6.3",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -337,7 +337,7 @@
     },
     {
       "name": "@nestjs/platform-express",
-      "version": "12.6.0",
+      "version": "12.6.3",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -737,7 +737,7 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "spdx": "MIT",
       "author": null,
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
@@ -754,6 +754,14 @@
     {
       "name": "@types/react",
       "version": "19.3.0",
+      "spdx": "MIT",
+      "author": null,
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+      "text": "ff82c90f84945c60"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.3",
       "spdx": "MIT",
       "author": null,
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",

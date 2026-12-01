@@ -74,7 +74,7 @@ export const apiEnvSchema = z.object({
       const { protocol } = new URL(value);
       return protocol === 'postgresql:' || protocol === 'postgres:';
     },
-    { message: 'must be a postgresql:// connection string' },
+    { error: 'must be a postgresql:// connection string' },
   ),
   /**
    * Lifetime of a login session, in hours. Drives both the `expires_at` column
