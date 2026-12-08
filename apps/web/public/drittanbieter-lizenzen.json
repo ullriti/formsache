@@ -225,7 +225,7 @@
   "packages": [
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.14.0",
+      "version": "1.17.0",
       "spdx": "Apache-2.0",
       "author": "Anthropic",
       "homepage": "https://github.com/anthropics/anthropic-sdk-typescript#readme",
@@ -305,7 +305,7 @@
     },
     {
       "name": "@mistralai/mistralai",
-      "version": "3.5.0",
+      "version": "4.1.0",
       "spdx": "Apache-2.0",
       "author": "Mistral AI",
       "homepage": "https://github.com/mistralai/client-ts#readme",
@@ -1897,14 +1897,6 @@
     },
     {
       "name": "jose",
-      "version": "6.2.17",
-      "spdx": "MIT",
-      "author": "Filip Skokan",
-      "homepage": "https://github.com/panva/jose",
-      "text": "d6f4fc856b9900ac"
-    },
-    {
-      "name": "jose",
       "version": "6.2.18",
       "spdx": "MIT",
       "author": "Filip Skokan",
@@ -2241,7 +2233,7 @@
     },
     {
       "name": "nodemailer",
-      "version": "10.6.1",
+      "version": "10.6.3",
       "spdx": "MIT-0",
       "author": "Andris Reinman",
       "homepage": "https://nodemailer.com/",
