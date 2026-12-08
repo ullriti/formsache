@@ -180,7 +180,7 @@ function SuperadminRow({
       <button
         type="button"
         className="system-superadmins__revoke"
-        aria-label={`Ernennung von ${entry.name} zurücknehmen`}
+        aria-label={`Ernennung zurücknehmen: ${entry.name}`}
         disabled={demote.isPending}
         onClick={() => {
           setConfirming(true);

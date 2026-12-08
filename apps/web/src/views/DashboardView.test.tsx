@@ -743,7 +743,7 @@ describe('DashboardView', () => {
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Nächste Seite der Formularliste',
+          name: 'Weiter: nächste Seite der Formularliste',
         }),
       );
 
@@ -776,13 +776,13 @@ describe('DashboardView', () => {
       });
 
       const back = screen.getByRole('button', {
-        name: 'Vorherige Seite der Formularliste',
+        name: 'Zurück: vorherige Seite der Formularliste',
       });
       expect(back.hasAttribute('disabled')).toBe(true);
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Nächste Seite der Formularliste',
+          name: 'Weiter: nächste Seite der Formularliste',
         }),
       );
       await waitFor(() => {
@@ -791,7 +791,7 @@ describe('DashboardView', () => {
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Vorherige Seite der Formularliste',
+          name: 'Zurück: vorherige Seite der Formularliste',
         }),
       );
       await waitFor(() => {
@@ -866,7 +866,7 @@ describe('DashboardView', () => {
       // One hit is one page — the pager is gone rather than showing „1 von 1".
       expect(
         screen.queryByRole('button', {
-          name: 'Nächste Seite der Formularliste',
+          name: 'Weiter: nächste Seite der Formularliste',
         }),
       ).toBeNull();
 
@@ -1017,7 +1017,7 @@ describe('DashboardView', () => {
       });
 
       const next = screen.getByRole('button', {
-        name: 'Nächste Seite der Formularliste',
+        name: 'Weiter: nächste Seite der Formularliste',
       });
       fireEvent.click(next);
       await waitFor(() => {
@@ -1026,7 +1026,7 @@ describe('DashboardView', () => {
       // Page two of three — „Weiter" is still live, focus is nobody's problem.
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Nächste Seite der Formularliste',
+          name: 'Weiter: nächste Seite der Formularliste',
         }),
       );
       await waitFor(() => {
@@ -1035,7 +1035,9 @@ describe('DashboardView', () => {
 
       expect(
         screen
-          .getByRole('button', { name: 'Nächste Seite der Formularliste' })
+          .getByRole('button', {
+            name: 'Weiter: nächste Seite der Formularliste',
+          })
           .hasAttribute('disabled'),
       ).toBe(true);
       // The landing place, not `<body>`.
@@ -1060,7 +1062,7 @@ describe('DashboardView', () => {
 
       expect(
         screen.queryByRole('button', {
-          name: 'Nächste Seite der Formularliste',
+          name: 'Weiter: nächste Seite der Formularliste',
         }),
       ).toBeNull();
     });

@@ -133,7 +133,7 @@ test.describe(`360 px – Touch-Ziele ≥ ${String(TOUCH_TARGET_MIN_PX)} px `, (
  * `measureSmallTargets` names them (`tag.class „zugänglicher Name"`).
  *
  * **The name of the brand is read, not written down.** It carries the
- * Organisation the session is scoped to („Zum Dashboard von Dachorganisation"),
+ * Organisation the session is scoped to („Formsache Dachorganisation, zum Dashboard"),
  * and a constant here would be a second place that has to agree with the seed —
  * the same trade `activeTenantName` in `app-flows.ts` states for itself.
  *
@@ -141,7 +141,7 @@ test.describe(`360 px – Touch-Ziele ≥ ${String(TOUCH_TARGET_MIN_PX)} px `, (
  */
 function aaaDashboardControls(tenantName: string): readonly string[] {
   return [
-    `a.app-header__brand „Zum Dashboard von ${tenantName}"`,
+    `a.app-header__brand „Formsache ${tenantName}, zum Dashboard"`,
     'button.app-header__hamburger „Menü öffnen"',
     'button.dashboard__create-button „+ Neues Formular"',
     'button.form-card__delete „× Löschen"',
@@ -185,8 +185,8 @@ function aaaDashboardControls(tenantName: string): readonly string[] {
  * this button adds is distance to AAA, not a finding.
  */
 const AAA_DASHBOARD_WHEN_PAGED: readonly string[] = [
-  'button.dashboard__pager-button „Nächste Seite der Formularliste"',
-  'button.dashboard__pager-button „Vorherige Seite der Formularliste"',
+  'button.dashboard__pager-button „Weiter: nächste Seite der Formularliste"',
+  'button.dashboard__pager-button „Zurück: vorherige Seite der Formularliste"',
 ];
 
 /**
@@ -210,7 +210,7 @@ const AAA_DASHBOARD_WHEN_PAGED: readonly string[] = [
  *
  * Up to this day the assertion was `toHaveLength(10)`, and it went red in a
  * full `pnpm e2e` with „Expected 10, received 11". The eleventh was
- * `button.dashboard__pager-button „Nächste Seite der Formularliste"` — a
+ * `button.dashboard__pager-button „Weiter: nächste Seite der Formularliste"` — a
  * control the count could not name, so the report said nothing about *what* had
  * come along, and the obvious repair („write 11") would have been wrong (see
  * {@link AAA_DASHBOARD_WHEN_PAGED}). A list says which name appeared; a number

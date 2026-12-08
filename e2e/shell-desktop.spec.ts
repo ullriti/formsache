@@ -197,7 +197,7 @@ test('ein Klick auf die Marke führt vom Papierkorb aufs Dashboard', async ({
 
   await page
     .getByRole('banner')
-    .getByRole('link', { name: /Zum Dashboard/ })
+    .getByRole('link', { name: /zum Dashboard/ })
     .click();
 
   await expectDashboard(page);

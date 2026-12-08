@@ -1783,7 +1783,7 @@ test('Schritt 8 — die Formularliste über mehrere Seiten blättern und suchen'
    */
   const firstPageCard = await admin.getByRole('article').first().innerText();
   await pager
-    .getByRole('button', { name: 'Nächste Seite der Formularliste' })
+    .getByRole('button', { name: 'Weiter: nächste Seite der Formularliste' })
     .click();
   await expect(pager).toContainText(/Seite 2 von /u);
   await expect

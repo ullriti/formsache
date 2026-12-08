@@ -95,7 +95,7 @@ describe('der Reiter „Superadmins"', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Ernennung von Dana Beispiel zurücknehmen',
+        name: 'Ernennung zurücknehmen: Dana Beispiel',
       }),
     ).toBeTruthy();
   });
@@ -105,7 +105,7 @@ describe('der Reiter „Superadmins"', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Ernennung von Dana Beispiel zurücknehmen',
+        name: 'Ernennung zurücknehmen: Dana Beispiel',
       }),
     );
     expect(
@@ -116,7 +116,7 @@ describe('der Reiter „Superadmins"', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Ernennung von Robin Zweite zurücknehmen',
+        name: 'Ernennung zurücknehmen: Robin Zweite',
       }),
     );
     expect(
@@ -131,7 +131,7 @@ describe('der Reiter „Superadmins"', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Ernennung von Robin Zweite zurücknehmen',
+        name: 'Ernennung zurücknehmen: Robin Zweite',
       }),
     );
     // Up to here nothing has gone out: the prompt is not the action,
@@ -159,7 +159,7 @@ describe('der Reiter „Superadmins"', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Ernennung von Dana Beispiel zurücknehmen',
+        name: 'Ernennung zurücknehmen: Dana Beispiel',
       }),
     );
     fetchMock.mockResolvedValue(jsonResponse(409, { message: refusal }));

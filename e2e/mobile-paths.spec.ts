@@ -404,13 +404,13 @@ test.describe('Blätterbedienung des Dashboards', () => {
     await expectNoHorizontalScroll(page, 'Dashboard mit Blätterbedienung');
     await expectNoControlCovered(page, 'Dashboard mit Blätterbedienung');
 
-    await pager.getByRole('button', { name: /Nächste Seite/u }).tap();
+    await pager.getByRole('button', { name: /^Weiter:/u }).tap();
 
     await expect(pager).toContainText('Seite 2 von 2');
     await expect(card(page, 'Attrappe 25')).toBeVisible();
     await expect(card(page, 'Attrappe 01')).toHaveCount(0);
 
-    await pager.getByRole('button', { name: /Vorherige Seite/u }).tap();
+    await pager.getByRole('button', { name: /^Zurück:/u }).tap();
     await expect(pager).toContainText('Seite 1 von 2');
   });
 });

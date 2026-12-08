@@ -739,7 +739,7 @@ export function DashboardView({
           <button
             type="button"
             className="dashboard__pager-button"
-            aria-label="Vorherige Seite der Formularliste"
+            aria-label="Zurück: vorherige Seite der Formularliste"
             disabled={pageNumber <= 1}
             onClick={() => {
               setOffset(Math.max(0, offset - limit));
@@ -774,7 +774,7 @@ export function DashboardView({
           <button
             type="button"
             className="dashboard__pager-button"
-            aria-label="Nächste Seite der Formularliste"
+            aria-label="Weiter: nächste Seite der Formularliste"
             disabled={pageNumber >= pageCount}
             onClick={() => {
               setOffset(offset + limit);

@@ -574,7 +574,7 @@ export const A11Y_VIEWS: readonly A11yView[] = [
 
       The tab carries **no** `role="switch"`; `SWITCHES_PER_VIEW` in
       `mobile-switches.spec.ts` therefore needs no entry. Looked up,
-      not assumed: the rows carry buttons („Ernennung … zurücknehmen"),
+      not assumed: the rows carry buttons („Ernennung zurücknehmen: …"),
       the form a text field.
     */
     kind: 'system-superadmins',
