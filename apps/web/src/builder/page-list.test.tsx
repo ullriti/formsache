@@ -37,7 +37,7 @@ function activeIndex(): number {
   return useBuilderStore.getState().activePageIndex;
 }
 
-/** The row's switch — named by its title and its position, like the handoff. */
+/** The row's switch — named by its title, its question count and its position. */
 function row(name: RegExp): HTMLElement {
   return screen.getByRole('button', { name });
 }
@@ -51,6 +51,38 @@ describe('page list', () => {
       definition: definition(),
       revision: 1,
     });
+  });
+
+  /**
+   * WCAG 2.5.3 „Label in Name": the row shows title and question count, so the
+   * name carries both first and in that order; the position follows, because
+   * the badge that shows it is decorative. axe-core 4.14 flagged the old
+   * „title, position, count" order.
+   */
+  it('names the row by its visible text first, then its position', () => {
+    render(<PageList />);
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Veranstaltungen, 0 Fragen, Seite 2 von 3',
+      }),
+    ).toBeDefined();
+  });
+
+  /**
+   * An untitled page is not announced as „, 0 Fragen, …". The schema rejects
+   * an empty title on save, but the builder holds one while the field is
+   * being cleared.
+   */
+  it('names an untitled row „Ohne Titel"', () => {
+    useBuilderStore.getState().renamePage(1, '');
+    render(<PageList />);
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Ohne Titel, 0 Fragen, Seite 2 von 3',
+      }),
+    ).toBeDefined();
   });
 
   it('switches the page on a click anywhere on the row', () => {

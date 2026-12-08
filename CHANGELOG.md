@@ -134,11 +134,11 @@ Kategorien je Eintrag: **Added** · **Changed** · **Deprecated** · **Removed**
 - **Barrierefreiheit: Sprachsteuerung erreicht Bedienelemente über ihren
   sichtbaren Text** (WCAG 2.5.3 „Beschriftung im Namen"). An fünf Stellen
   ersetzte der Screenreader-Name den sichtbaren Text; „Klick Weiter" oder
-  „Klick Kurztext" traf dort nichts. Die Namen beginnen jetzt mit dem, was zu
+  „Klick Text" traf dort nichts. Die Namen beginnen jetzt mit dem, was zu
   sehen ist, und behalten den Zusatz:
   - Marke in der Kopfzeile: „Formsache Musterstadt, zum Dashboard" (vorher
     „Zum Dashboard von Musterstadt")
-  - Fragetyp-Knopf im Builder: „Kurztext – Frage 1 bearbeiten"
+  - Fragetyp-Knopf im Builder: „Text – Frage 1 bearbeiten"
   - Seitenzeile im Builder: „Titel, 3 Fragen, Seite 2 von 3" (Fragenzahl vor
     die Position gerückt)
   - Blättern im Dashboard: „Zurück: vorherige Seite der Formularliste" /

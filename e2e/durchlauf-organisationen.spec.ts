@@ -1633,7 +1633,7 @@ test('Schritt 2b — Organisation A füllt ihre Rechtstexte aus: der offene Punk
     */
     await admin.goto(`/forms/${legalForm.id}`);
     await expect(admin.getByLabel('Formularname')).toHaveValue(legalForm.title);
-    await admin.getByRole('button', { name: 'Frage 2 bearbeiten' }).click();
+    await admin.getByRole('button', { name: /– Frage 2 bearbeiten$/u }).click();
     await admin.getByLabel('Fragetext').fill(`${MAIL_QUESTION}, angefangen`);
     await saveForm(admin);
     await admin.getByRole('button', { name: 'Erneut veröffentlichen' }).click();
@@ -1805,7 +1805,7 @@ test('Schritt 2b — Organisation A füllt ihre Rechtstexte aus: der offene Punk
       builder: after coming back no question is open, and without an open
       question there is no field „Fragetext".
     */
-    await admin.getByRole('button', { name: 'Frage 1 bearbeiten' }).click();
+    await admin.getByRole('button', { name: /– Frage 1 bearbeiten$/u }).click();
     await admin.getByLabel('Fragetext').fill(`${NAME_QUESTION}, Fassung 3`);
     await saveForm(admin);
     await admin.getByRole('button', { name: 'Erneut veröffentlichen' }).click();

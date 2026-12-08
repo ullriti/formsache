@@ -153,8 +153,8 @@ export function QuestionCard({
           element the handoff does not know. The mark stands there anyway,
           names the type and is thus the one place that says something about
           *this* question; it gets the full name as its `aria-label`, because
-          „Kurztext" alone is not one. The name starts with the visible type
-          (WCAG 2.5.3 „Label in Name"), so „Klick Kurztext" in voice control
+          „Text" alone is not one. The name starts with the visible type
+          (WCAG 2.5.3 „Label in Name"), so „Klick Text" in voice control
           reaches the button.
 
           `aria-pressed` says whether the question is currently open — the same

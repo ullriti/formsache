@@ -187,7 +187,7 @@ describe('QuestionCard – die Frage ist ohne Maus erreichbar', () => {
   });
 
   /**
-   * WCAG 2.5.3 „Label in Name": the button shows the type („Kurztext"), so its
+   * WCAG 2.5.3 „Label in Name": the button shows the type („Text"), so its
    * accessible name has to start with exactly that — voice control is driven
    * by what is on screen. axe-core 4.14 flags „Frage 1 bearbeiten" as a
    * mismatch.
@@ -196,10 +196,9 @@ describe('QuestionCard – die Frage ist ohne Maus erreichbar', () => {
     render(<Harness />);
 
     const opener = openerFor('Vorname');
-    const visible = opener.textContent;
-    expect(visible).not.toBe('');
+    expect(opener.textContent).toBe('Text');
     expect(opener.getAttribute('aria-label')).toMatch(
-      new RegExp(`^${visible} – Frage \\d+ bearbeiten$`, 'u'),
+      /^Text – Frage \d+ bearbeiten$/u,
     );
   });
 });

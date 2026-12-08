@@ -245,7 +245,7 @@ function PageRow({
         aria-current={isActive ? 'page' : undefined}
         // An `aria-label` *replaces* the visible content, so everything the
         // row shows has to be in it: an untitled page would otherwise be
-        // announced as „, Seite 2 von 3" and the question count would be lost
+        // announced as „, 2 Fragen, Seite 2 von 3" and the question count would be lost
         // entirely. The position is added because the badge that carries it is
         // decorative. Title and count come first and in their visible order —
         // WCAG 2.5.3 „Label in Name": the visible words must appear in the
