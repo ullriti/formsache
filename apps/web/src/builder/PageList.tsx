@@ -244,23 +244,24 @@ function PageRow({
         className="page-row__select"
         aria-current={isActive ? 'page' : undefined}
         // An `aria-label` *replaces* the visible content, so everything the
-        // row shows has to be in it: an untitled page would otherwise be
-        // announced as „, 2 Fragen, Seite 2 von 3" and the question count would be lost
-        // entirely. The position is added because the badge that carries it is
-        // decorative. Title and count come first and in their visible order —
-        // WCAG 2.5.3 „Label in Name": the visible words must appear in the
-        // name as they stand on screen, so voice control can reach the row.
-        aria-label={`${title.trim() === '' ? 'Ohne Titel' : title}, ${count}, ${label} von ${String(total)}`}
+        // row shows has to be in it. WCAG 2.5.3 „Label in Name": the words on
+        // screen — badge number, title, count — must appear in the name in
+        // that order and without gaps, so voice control reaches the row by
+        // what it shows. axe reads the badge as visible text although it is
+        // `aria-hidden`, so the name starts with „Seite 1:" and the number is
+        // said once. An untitled page leaves the title out rather than saying
+        // „Ohne Titel": that would stand between the number and the count.
+        aria-label={`${label}: ${title.trim() === '' ? '' : `${title}, `}${count}, von ${total === 1 ? '1 Seite' : `${String(total)} Seiten`}`}
         onClick={onSelect}
       >
         <span className="page-row__badge" aria-hidden="true">
           {index + 1}
         </span>
+        {/* Real spaces between the parts: the flex layout hides them, but
+            without them the row's text reads „1Stammdaten0 Fragen" and no
+            longer appears in the name (WCAG 2.5.3, see `aria-label` above). */}{' '}
         <span className="page-row__body">
-          <span className="page-row__title">{title}</span>
-          {/* A real space: the column layout hides it, but without it the
-              row's text reads „Stammdaten0 Fragen" and no longer appears in
-              the name (WCAG 2.5.3, see `aria-label` above). */}{' '}
+          <span className="page-row__title">{title}</span>{' '}
           <span className="page-row__meta">{count}</span>
         </span>
       </button>

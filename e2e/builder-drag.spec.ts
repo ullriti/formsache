@@ -442,7 +442,7 @@ test.describe('the page list of the builder ', () => {
     // The list shows the new name, and still switches rather than edits.
     await expect(
       page.getByRole('button', {
-        name: /Stammdaten, \d+ Fragen?, Seite 1 von 1/u,
+        name: /^Seite 1: Stammdaten, \d+ Fragen?, von 1 Seite$/u,
       }),
     ).toBeVisible();
   });

@@ -139,8 +139,9 @@ Kategorien je Eintrag: **Added** · **Changed** · **Deprecated** · **Removed**
   - Marke in der Kopfzeile: „Formsache Musterstadt, zum Dashboard" (vorher
     „Zum Dashboard von Musterstadt")
   - Fragetyp-Knopf im Builder: „Text – Frage 1 bearbeiten"
-  - Seitenzeile im Builder: „Titel, 3 Fragen, Seite 2 von 3" (Fragenzahl vor
-    die Position gerückt)
+  - Seitenzeile im Builder: „Seite 2: Titel, 3 Fragen, von 3 Seiten" (die
+    sichtbare Nummer steht vorn; eine Seite ohne Titel heißt „Seite 2:
+    3 Fragen, von 3 Seiten" statt „Ohne Titel, …")
   - Blättern im Dashboard: „Zurück: vorherige Seite der Formularliste" /
     „Weiter: nächste Seite der Formularliste"
   - Superadmins: „Ernennung zurücknehmen: Name"

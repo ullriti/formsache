@@ -42,6 +42,28 @@ function row(name: RegExp): HTMLElement {
   return screen.getByRole('button', { name });
 }
 
+/** Lower-case words without punctuation — how axe-core 4.14 compares them. */
+function words(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/u)
+    .filter((word) => word !== '');
+}
+
+/**
+ * The check of axe's `label-content-name-mismatch`: the visible words form a
+ * contiguous run inside the accessible name.
+ */
+function expectLabelInName(element: HTMLElement): void {
+  const visible = words(element.textContent);
+  const name = words(element.getAttribute('aria-label') ?? '');
+  const found = name.some((_word, start) =>
+    visible.every((word, offset) => name[start + offset] === word),
+  );
+  expect(found, `„${visible.join(' ')}" in „${name.join(' ')}"`).toBe(true);
+}
+
 describe('page list', () => {
   beforeEach(() => {
     useBuilderStore.getState().reset();
@@ -54,39 +76,47 @@ describe('page list', () => {
   });
 
   /**
-   * WCAG 2.5.3 „Label in Name": the row shows title and question count, so the
-   * name carries both first and in that order; the position follows, because
-   * the badge that shows it is decorative. axe-core 4.14 flagged the old
-   * „title, position, count" order.
+   * WCAG 2.5.3 „Label in Name": the row shows badge number, title and question
+   * count, so the name has to contain those words in that order and without
+   * gaps. axe-core 4.14 reads the visible text *on screen* — the `aria-hidden`
+   * badge included — so the check below takes the whole `textContent` too,
+   * not only the part a screen reader would read.
    */
-  it('names the row by its visible text first, then its position', () => {
+  it('names the row with its visible words, in order', () => {
     render(<PageList />);
 
     const button = screen.getByRole('button', {
-      name: 'Veranstaltungen, 0 Fragen, Seite 2 von 3',
+      name: 'Seite 2: Veranstaltungen, 0 Fragen, von 3 Seiten',
     });
-    // The visible text as axe reads it (the badge is `aria-hidden`): title and
-    // count need a real space between them, or it is „Veranstaltungen0 Fragen"
-    // and no longer contained in the name.
-    const visible = button.querySelector('.page-row__body')?.textContent;
-    expect(visible).toBe('Veranstaltungen 0 Fragen');
-    expect(button.getAttribute('aria-label')?.replace(',', '')).toContain(
-      visible,
-    );
+    // Real spaces between badge, title and count — without them the text is
+    // „2Veranstaltungen0 Fragen" and no word sequence matches.
+    expect(button.textContent).toBe('2 Veranstaltungen 0 Fragen');
+    expectLabelInName(button);
   });
 
   /**
-   * An untitled page is not announced as „, 0 Fragen, …". The schema rejects
-   * an empty title on save, but the builder holds one while the field is
-   * being cleared.
+   * An untitled page leaves the title out: „Ohne Titel" would stand between
+   * the visible number and the count. The schema rejects an empty title on
+   * save, but the builder holds one while the field is being cleared.
    */
-  it('names an untitled row „Ohne Titel"', () => {
+  it('names an untitled row by number and count', () => {
     useBuilderStore.getState().renamePage(1, '');
+    render(<PageList />);
+
+    const button = screen.getByRole('button', {
+      name: 'Seite 2: 0 Fragen, von 3 Seiten',
+    });
+    expectLabelInName(button);
+  });
+
+  it('says „von 1 Seite" for a single page', () => {
+    useBuilderStore.getState().deletePage(2);
+    useBuilderStore.getState().deletePage(1);
     render(<PageList />);
 
     expect(
       screen.getByRole('button', {
-        name: 'Ohne Titel, 0 Fragen, Seite 2 von 3',
+        name: 'Seite 1: Stammdaten, 0 Fragen, von 1 Seite',
       }),
     ).toBeDefined();
   });
