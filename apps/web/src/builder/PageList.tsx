@@ -258,6 +258,9 @@ function PageRow({
         </span>
         <span className="page-row__body">
           <span className="page-row__title">{title}</span>
+          {/* A real space: the column layout hides it, but without it the
+              row's text reads „Stammdaten0 Fragen" and no longer appears in
+              the name (WCAG 2.5.3, see `aria-label` above). */}{' '}
           <span className="page-row__meta">{count}</span>
         </span>
       </button>

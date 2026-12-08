@@ -62,11 +62,17 @@ describe('page list', () => {
   it('names the row by its visible text first, then its position', () => {
     render(<PageList />);
 
-    expect(
-      screen.getByRole('button', {
-        name: 'Veranstaltungen, 0 Fragen, Seite 2 von 3',
-      }),
-    ).toBeDefined();
+    const button = screen.getByRole('button', {
+      name: 'Veranstaltungen, 0 Fragen, Seite 2 von 3',
+    });
+    // The visible text as axe reads it (the badge is `aria-hidden`): title and
+    // count need a real space between them, or it is „Veranstaltungen0 Fragen"
+    // and no longer contained in the name.
+    const visible = button.querySelector('.page-row__body')?.textContent;
+    expect(visible).toBe('Veranstaltungen 0 Fragen');
+    expect(button.getAttribute('aria-label')?.replace(',', '')).toContain(
+      visible,
+    );
   });
 
   /**

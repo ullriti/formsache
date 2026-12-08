@@ -250,6 +250,11 @@ describe('AppHeader — die Marke führt aufs Dashboard', () => {
     // Both stay visible: the kicker and the name of the organisation.
     expect(within(brand).getByText(PRODUCT_NAME)).toBeDefined();
     expect(within(brand).getByText('Musterstadt')).toBeDefined();
+    // The visible text as a whole — what axe's label-in-name check reads —
+    // stands in the name. Without a real space between the two spans it would
+    // be „FormsacheMusterstadt" and not be found.
+    expect(brand.textContent).toBe(`${PRODUCT_NAME} Musterstadt`);
+    expect(brand.getAttribute('aria-label')).toContain(brand.textContent);
   });
 
   it('navigiert im selben Tab, statt das Dokument neu zu laden', () => {

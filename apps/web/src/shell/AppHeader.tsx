@@ -334,6 +334,10 @@ export function AppHeader({
               once.
             */}
             <span className="app-header__kicker">{PRODUCT_NAME}</span>
+            {/* A real space between the two words. The column layout hides
+                it, but without it the text is „FormsacheMusterstadt" — what
+                copy & paste and axe's label-in-name check read, and then the
+                name no longer contains it (WCAG 2.5.3). */}{' '}
             {/* PT Serif, always — with no resolvable logo asset this name is
                 what the header falls back to. */}
             <span className="app-header__tenant">{tenantLabel}</span>
