@@ -44,7 +44,7 @@
     "@formsache/test-idp": "workspace:*",
     "@nestjs/testing": "12.6.3",
     "@swc-node/register": "1.12.1",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@testcontainers/postgresql": "12.2.2",
     "@types/node": "catalog:",
     "@types/nodemailer": "8.0.2",
