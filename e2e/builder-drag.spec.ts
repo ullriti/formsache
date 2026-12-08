@@ -441,7 +441,9 @@ test.describe('the page list of the builder ', () => {
     await expect(pageTitleField(page, 1)).toHaveValue('Stammdaten');
     // The list shows the new name, and still switches rather than edits.
     await expect(
-      page.getByRole('button', { name: /Stammdaten, Seite 1 von 1/u }),
+      page.getByRole('button', {
+        name: /Stammdaten, \d+ Fragen?, Seite 1 von 1/u,
+      }),
     ).toBeVisible();
   });
 });

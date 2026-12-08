@@ -237,6 +237,9 @@ export function AppHeader({
   ];
   const showNavLabels = useNavLabels(navEntries.length);
   const onBrandClick = useLinkHandler(DASHBOARD_PATH);
+  // Shown in the brand and repeated in its accessible name — one value, so the
+  // two cannot drift apart (WCAG 2.5.3, see the brand link below).
+  const tenantLabel = activeTenant?.name ?? 'Keine Organisation ausgewählt';
   const onProfileClick = useLinkHandler(PROFILE_PATH);
 
   const [isSwitcherOpen, setSwitcherOpen] = useState(false);
@@ -308,16 +311,14 @@ export function AppHeader({
 
           The accessible name names the destination **and** the organisation; without
           `aria-label` it would be „Formsache Musterstadt" and would not say where
-          the click leads.
+          the click leads. It **starts with the visible text** and appends the
+          destination (WCAG 2.5.3 „Label in Name"): a voice-control user says
+          what they see — „Formsache" — and that must hit this link.
         */}
         <a
           className="app-header__brand"
           href={DASHBOARD_PATH}
-          aria-label={
-            activeTenant === undefined
-              ? 'Zum Dashboard'
-              : `Zum Dashboard von ${activeTenant.name}`
-          }
+          aria-label={`${PRODUCT_NAME} ${tenantLabel}, zum Dashboard`}
           onClick={onBrandClick}
         >
           {activeTenant === undefined ? null : (
@@ -335,9 +336,7 @@ export function AppHeader({
             <span className="app-header__kicker">{PRODUCT_NAME}</span>
             {/* PT Serif, always — with no resolvable logo asset this name is
                 what the header falls back to. */}
-            <span className="app-header__tenant">
-              {activeTenant?.name ?? 'Keine Organisation ausgewählt'}
-            </span>
+            <span className="app-header__tenant">{tenantLabel}</span>
           </span>
         </a>
 

@@ -247,8 +247,10 @@ function PageRow({
         // row shows has to be in it: an untitled page would otherwise be
         // announced as „, Seite 2 von 3" and the question count would be lost
         // entirely. The position is added because the badge that carries it is
-        // decorative.
-        aria-label={`${title.trim() === '' ? 'Ohne Titel' : title}, ${label} von ${String(total)}, ${count}`}
+        // decorative. Title and count come first and in their visible order —
+        // WCAG 2.5.3 „Label in Name": the visible words must appear in the
+        // name as they stand on screen, so voice control can reach the row.
+        aria-label={`${title.trim() === '' ? 'Ohne Titel' : title}, ${count}, ${label} von ${String(total)}`}
         onClick={onSelect}
       >
         <span className="page-row__badge" aria-hidden="true">

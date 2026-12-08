@@ -153,7 +153,9 @@ export function QuestionCard({
           element the handoff does not know. The mark stands there anyway,
           names the type and is thus the one place that says something about
           *this* question; it gets the full name as its `aria-label`, because
-          „Kurztext" alone is not one.
+          „Kurztext" alone is not one. The name starts with the visible type
+          (WCAG 2.5.3 „Label in Name"), so „Klick Kurztext" in voice control
+          reaches the button.
 
           `aria-pressed` says whether the question is currently open — the same
           form the grip uses for „festgehalten".
@@ -161,7 +163,7 @@ export function QuestionCard({
         <button
           type="button"
           className="q-card__type"
-          aria-label={`${label} bearbeiten`}
+          aria-label={`${QUESTION_TYPE_LABELS[question.type]} – ${label} bearbeiten`}
           aria-pressed={isSelected}
           onClick={(event) => {
             event.stopPropagation();

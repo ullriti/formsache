@@ -131,6 +131,23 @@ Kategorien je Eintrag: **Added** · **Changed** · **Deprecated** · **Removed**
 
 ### Fixed
 
+- **Barrierefreiheit: Sprachsteuerung erreicht Bedienelemente über ihren
+  sichtbaren Text** (WCAG 2.5.3 „Beschriftung im Namen"). An fünf Stellen
+  ersetzte der Screenreader-Name den sichtbaren Text; „Klick Weiter" oder
+  „Klick Kurztext" traf dort nichts. Die Namen beginnen jetzt mit dem, was zu
+  sehen ist, und behalten den Zusatz:
+  - Marke in der Kopfzeile: „Formsache Musterstadt, zum Dashboard" (vorher
+    „Zum Dashboard von Musterstadt")
+  - Fragetyp-Knopf im Builder: „Kurztext – Frage 1 bearbeiten"
+  - Seitenzeile im Builder: „Titel, 3 Fragen, Seite 2 von 3" (Fragenzahl vor
+    die Position gerückt)
+  - Blättern im Dashboard: „Zurück: vorherige Seite der Formularliste" /
+    „Weiter: nächste Seite der Formularliste"
+  - Superadmins: „Ernennung zurücknehmen: Name"
+
+  Sichtbare Texte ändern sich nicht. Die a11y-Prüfung läuft mit
+  `@axe-core/playwright` 4.14.1, das diese Regel prüft.
+
 - **KI-Formularentwurf: Die Zeitgrenze greift verlässlich.** Beide
   KI-Anbindungen setzen die eigene Frist jetzt selbst durch, statt sich darauf
   zu verlassen, dass das Abbruchsignal durch das Anbieter-SDK hindurch

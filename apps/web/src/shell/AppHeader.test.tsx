@@ -235,15 +235,17 @@ describe('AppHeader — die Marke führt aufs Dashboard', () => {
   it('ist ein echter Anker mit dem Ziel im Namen', () => {
     renderHeader();
 
-    const brand = screen.getByRole('link', { name: /Zum Dashboard/u });
+    const brand = screen.getByRole('link', { name: /zum Dashboard/u });
 
     // An `href`, not only an `onClick`: middle click, „in neuem Tab öffnen"
     // and the browser's status line hang on it.
     expect(brand.getAttribute('href')).toBe(DASHBOARD_PATH);
     // And the target stands **in** the name, together with the organisation — otherwise
     // the link would be called „Formsache Musterstadt" and would not say where it leads.
+    // The visible words come first and in their order (WCAG 2.5.3 „Label in
+    // Name"), so voice control reaches the link by what it shows.
     expect(brand.getAttribute('aria-label')).toBe(
-      'Zum Dashboard von Musterstadt',
+      `${PRODUCT_NAME} Musterstadt, zum Dashboard`,
     );
     // Both stay visible: the kicker and the name of the organisation.
     expect(within(brand).getByText(PRODUCT_NAME)).toBeDefined();
@@ -253,7 +255,7 @@ describe('AppHeader — die Marke führt aufs Dashboard', () => {
   it('navigiert im selben Tab, statt das Dokument neu zu laden', () => {
     renderHeader();
 
-    fireEvent.click(screen.getByRole('link', { name: /Zum Dashboard/u }));
+    fireEvent.click(screen.getByRole('link', { name: /zum Dashboard/u }));
 
     expect(window.location.pathname).toBe(DASHBOARD_PATH);
   });
@@ -268,7 +270,7 @@ describe('AppHeader — die Marke führt aufs Dashboard', () => {
     expect(navItem('Dashboard').getAttribute('aria-current')).toBe('page');
   });
 
-  it('nennt ohne Organisation nur das Ziel', () => {
+  it('nennt ohne Organisation den sichtbaren Hinweis und das Ziel', () => {
     renderWithQuery(
       <AppHeader
         userName="Alexandra Admin"
@@ -292,7 +294,11 @@ describe('AppHeader — die Marke führt aufs Dashboard', () => {
     );
 
     expect(
-      screen.getByRole('link', { name: 'Zum Dashboard' }).getAttribute('href'),
+      screen
+        .getByRole('link', {
+          name: `${PRODUCT_NAME} Keine Organisation ausgewählt, zum Dashboard`,
+        })
+        .getAttribute('href'),
     ).toBe(DASHBOARD_PATH);
   });
 });
