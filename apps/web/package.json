@@ -27,9 +27,9 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "6.3.1",
-    "jsdom": "31.0.1",
+    "jsdom": "31.2.0",
     "typescript": "catalog:",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "catalog:"
   }
 }
