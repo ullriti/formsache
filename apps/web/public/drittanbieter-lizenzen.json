@@ -225,7 +225,7 @@
   "packages": [
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.17.0",
+      "version": "1.20.0",
       "spdx": "Apache-2.0",
       "author": "Anthropic",
       "homepage": "https://github.com/anthropics/anthropic-sdk-typescript#readme",
@@ -593,7 +593,7 @@
     },
     {
       "name": "@tanstack/query-core",
-      "version": "5.108.4",
+      "version": "5.108.7",
       "spdx": "MIT",
       "author": "tannerlinsley",
       "homepage": "https://tanstack.com/query",
@@ -601,7 +601,7 @@
     },
     {
       "name": "@tanstack/react-query",
-      "version": "5.108.4",
+      "version": "5.108.7",
       "spdx": "MIT",
       "author": "tannerlinsley",
       "homepage": "https://tanstack.com/query",
@@ -737,7 +737,7 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.11",
+      "version": "26.6.12",
       "spdx": "MIT",
       "author": null,
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
@@ -2233,7 +2233,7 @@
     },
     {
       "name": "nodemailer",
-      "version": "10.6.3",
+      "version": "10.6.6",
       "spdx": "MIT-0",
       "author": "Andris Reinman",
       "homepage": "https://nodemailer.com/",
