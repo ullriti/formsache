@@ -158,12 +158,12 @@ describe('the SMTP password is a database secret ', () => {
       TENANT_A,
     );
 
-    expect(() =>
-      secrets.openTenantBlock(systemStored as unknown as SmtpBlock, TENANT_A),
-    ).toThrow(MailConfigUnreadableError);
-    expect(() =>
-      secrets.openSystemBlock(tenantStored as unknown as SmtpBlock),
-    ).toThrow(MailConfigUnreadableError);
+    expect(() => secrets.openTenantBlock(systemStored, TENANT_A)).toThrow(
+      MailConfigUnreadableError,
+    );
+    expect(() => secrets.openSystemBlock(tenantStored)).toThrow(
+      MailConfigUnreadableError,
+    );
   });
 
   /** The contexts are the ones `secret-context.ts` builds — not near-misses. */
