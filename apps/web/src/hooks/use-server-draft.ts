@@ -176,18 +176,14 @@ export function useServerDraft<Draft>(
       }
       setState((previous) => {
         const base =
-          previous !== null && previous.key === key
-            ? previous.draft
-            : (baseline as Draft);
+          previous?.key === key ? previous.draft : (baseline as Draft);
         return {
           key,
           draft:
             typeof next === 'function'
               ? (next as (previous: Draft) => Draft)(base)
               : next,
-          edits:
-            (previous !== null && previous.key === key ? previous.edits : 0) +
-            1,
+          edits: (previous?.key === key ? previous.edits : 0) + 1,
         };
       });
     },

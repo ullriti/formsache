@@ -462,5 +462,8 @@ function sameIssuer(claimed: unknown, configured: string): boolean {
   }
   const left = URL.parse(claimed);
   const right = URL.parse(configured);
-  return left !== null && right !== null && left.href === right.href;
+  if (left === null || right === null) {
+    return false;
+  }
+  return left.href === right.href;
 }

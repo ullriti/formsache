@@ -1,6 +1,6 @@
 import type { PublicForm, SubmitResponseResponse } from '@formsache/shared';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '../api/http';
 import type { PublicSubmission } from '../api/public-form';
@@ -747,6 +747,22 @@ describe('FillIn – bedingte Anzeige', () => {
  * place, although all three public payloads carry the verdict.
  */
 describe('FillIn – die Frist', () => {
+  /**
+   * **The clock is pinned, because the deadline below is a fixed date.** These
+   * tests ran against the real clock until 15.12.2026 passed — from then on
+   * the open form was rightly reported as expired, and the suite went red
+   * without anybody having changed a line. Only `Date` is faked: the
+   * component's timers stay real, so nothing else in the rendering changes.
+   */
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-01T12:00:00.000Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('says nothing above a form the server gave no deadline for', () => {
     const { spy } = submitSpy();
     render(<FillIn form={form()} submit={controller(spy)} />);
