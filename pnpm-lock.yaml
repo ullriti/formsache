@@ -117,8 +117,8 @@ importers:
         specifier: 7.10.1
         version: 7.10.1(prisma@7.10.1(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(typescript@6.0.3)
       nodemailer:
-        specifier: 10.6.7
-        version: 10.6.7
+        specifier: 11.2.0
+        version: 11.2.0
       openid-client:
         specifier: 6.9.1
         version: 6.9.1
@@ -3038,6 +3038,10 @@ packages:
 
   nodemailer@10.6.7:
     resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
+    engines: {node: '>=20.0.0'}
+
+  nodemailer@11.2.0:
+    resolution: {integrity: sha512-JZ4P/tTPelOob20ST41L/4VxkE8PST2lAgTSPsWds0mzy0tT/k3gT7tQiAYrhT72YHIY5wgx4qGGNM/pQgT6Tg==}
     engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
@@ -6545,6 +6549,8 @@ snapshots:
   node-releases@2.0.51: {}
 
   nodemailer@10.6.7: {}
+
+  nodemailer@11.2.0: {}
 
   normalize-path@3.0.0: {}
 
