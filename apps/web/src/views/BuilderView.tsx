@@ -270,6 +270,7 @@ export function BuilderView({
    * the shell still passes it; striking it here would turn a right that is
    * handed in into a type error in `AppShell`.
    */
+  // eslint-disable-next-line @typescript-eslint/no-unused-destructure-type-properties -- see above
   readonly canManageFormSettings: boolean;
 }): ReactElement {
   const isDesktop = useIsDesktop();
