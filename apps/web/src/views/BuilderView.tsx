@@ -250,27 +250,6 @@ export function BuilderView({
    * (or 404 when access has been withdrawn) whatever this flag says.
    */
   readonly canUpdateTemplates: boolean;
-  /**
-   * `can_manage_form_settings` — the **effective** right on this form, as the
-   * server reported it. The settings entry is hidden without it: the route
-   * behind it answers 403 either way, and showing a door that is locked is how
-   * a permission gets assumed to exist.
-   *
-   * The **organisation-wide** `can_manage_settings` it expressly is not
-   * (ADR-0021): the button leads to `GET /forms/:id/settings`, and that route
-   * has since demanded the right per form. Under the old flag there was no
-   * button here for the standard group `editor`, although it would have been
-   * let through — and for a group with only the wide right there was one that
-   * led into a 403.
-   *
-   * **This view has not read the right since review finding 18**: the button
-   * it opened is gone, because the subheader above it (`FormNav`) offers the
-   * same address under the same right — on narrow devices out of the same
-   * `formNavEntries()` in the menu. The field stays in this signature because
-   * the shell still passes it; striking it here would turn a right that is
-   * handed in into a type error in `AppShell`.
-   */
-  readonly canManageFormSettings: boolean;
 }): ReactElement {
   const isDesktop = useIsDesktop();
   const query = useForm(formId);

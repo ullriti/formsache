@@ -18,7 +18,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.2",
@@ -26,10 +26,10 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "jsdom": "31.2.0",
     "typescript": "catalog:",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "catalog:"
   }
 }

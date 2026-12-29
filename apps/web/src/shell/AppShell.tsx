@@ -422,7 +422,6 @@ export function AppShell({ user }: AppShellProps): ReactElement {
             canUpdateTemplates={
               formPermissions.canBuild && formPermissions.canViewResponses
             }
-            canManageFormSettings={formPermissions.canManageFormSettings}
           />
         ) : route.kind === 'preview' ? (
           /*

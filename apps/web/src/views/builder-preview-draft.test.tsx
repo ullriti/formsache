@@ -163,7 +163,6 @@ describe('BuilderView – was beim Verlassen mit dem Entwurf geschieht', () => {
         canBuild
         canManageTemplates
         canUpdateTemplates
-        canManageFormSettings
       />,
     );
     await waitFor(() => {
@@ -199,7 +198,6 @@ describe('BuilderView – was beim Verlassen mit dem Entwurf geschieht', () => {
         canBuild
         canManageTemplates
         canUpdateTemplates
-        canManageFormSettings
       />,
     );
     await waitFor(() => {

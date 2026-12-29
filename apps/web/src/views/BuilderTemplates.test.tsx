@@ -165,7 +165,6 @@ describe('Vorlagen im Builder ', () => {
         canBuild={canBuild}
         canManageTemplates={canManageTemplates}
         canUpdateTemplates={canUpdateTemplates}
-        canManageFormSettings={true}
       />,
     );
     await waitFor(() => {

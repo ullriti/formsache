@@ -225,7 +225,7 @@
   "packages": [
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.22.0",
+      "version": "1.25.0",
       "spdx": "Apache-2.0",
       "author": "Anthropic",
       "homepage": "https://github.com/anthropics/anthropic-sdk-typescript#readme",
@@ -305,7 +305,7 @@
     },
     {
       "name": "@mistralai/mistralai",
-      "version": "4.2.0",
+      "version": "4.3.0",
       "spdx": "Apache-2.0",
       "author": "Mistral AI",
       "homepage": "https://github.com/mistralai/client-ts#readme",
@@ -321,7 +321,7 @@
     },
     {
       "name": "@nestjs/common",
-      "version": "12.7.3",
+      "version": "12.7.6",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -329,7 +329,7 @@
     },
     {
       "name": "@nestjs/core",
-      "version": "12.7.3",
+      "version": "12.7.6",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -337,7 +337,7 @@
     },
     {
       "name": "@nestjs/platform-express",
-      "version": "12.7.3",
+      "version": "12.7.6",
       "spdx": "MIT",
       "author": "Kamil Mysliwiec",
       "homepage": "https://nestjs.com",
@@ -2233,7 +2233,7 @@
     },
     {
       "name": "nodemailer",
-      "version": "10.6.7",
+      "version": "11.2.0",
       "spdx": "MIT-0",
       "author": "Andris Reinman",
       "homepage": "https://nodemailer.com/",
@@ -3137,7 +3137,7 @@
     },
     {
       "name": "zustand",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "spdx": "MIT",
       "author": "Paul Henschel",
       "homepage": "https://github.com/pmndrs/zustand",

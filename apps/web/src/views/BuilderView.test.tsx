@@ -89,7 +89,6 @@ describe('BuilderView', () => {
 
   async function renderLoaded(
     overrides: Record<string, unknown> = {},
-    canManageFormSettings = true,
     canBuild = true,
   ): Promise<ReturnType<typeof stubFetch>> {
     const fetchMock = stubFetch().mockResolvedValue(
@@ -101,7 +100,6 @@ describe('BuilderView', () => {
         canBuild={canBuild}
         canManageTemplates={canBuild}
         canUpdateTemplates={canBuild}
-        canManageFormSettings={canManageFormSettings}
       />,
     );
     await waitFor(() => {
@@ -772,7 +770,6 @@ describe('BuilderView', () => {
           canBuild
           canManageTemplates
           canUpdateTemplates
-          canManageFormSettings
         />,
       );
       await waitFor(() => {
@@ -1055,7 +1052,6 @@ describe('BuilderView', () => {
             canBuild
             canManageTemplates
             canUpdateTemplates
-            canManageFormSettings
           />,
         );
         await waitFor(() => {
@@ -1379,7 +1375,6 @@ describe('BuilderView', () => {
           canBuild
           canManageTemplates
           canUpdateTemplates
-          canManageFormSettings
         />,
       );
       await waitFor(() => {
@@ -1912,7 +1907,6 @@ describe('BuilderView', () => {
           canBuild
           canManageTemplates
           canUpdateTemplates
-          canManageFormSettings
         />,
       );
       await waitFor(() => {
@@ -2475,7 +2469,7 @@ describe('BuilderView', () => {
    */
   describe('without can_build', () => {
     it('offers neither „Speichern" nor „Veröffentlichen" and says why', async () => {
-      await renderLoaded({}, true, false);
+      await renderLoaded({}, false);
 
       expect(screen.queryByRole('button', { name: 'Speichern' })).toBeNull();
       expect(
@@ -2507,7 +2501,6 @@ describe('BuilderView', () => {
         canBuild
         canManageTemplates
         canUpdateTemplates
-        canManageFormSettings
       />,
     );
 
@@ -2568,7 +2561,6 @@ describe('BuilderView', () => {
           canBuild
           canManageTemplates
           canUpdateTemplates
-          canManageFormSettings
         />
       </QueryClientProvider>,
     );
