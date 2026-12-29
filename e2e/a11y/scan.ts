@@ -2,6 +2,20 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 /**
+ * The slice of the DOM `settleAnimations` reads inside the browser. The e2e
+ * package compiles without the `dom` library (`reduced-motion.spec.ts` does the
+ * same).
+ */
+declare const document: {
+  getAnimations: () => readonly {
+    readonly effect: {
+      getComputedTiming: () => { readonly endTime?: unknown };
+    } | null;
+    readonly finished: Promise<unknown>;
+  }[];
+};
+
+/**
  * The mechanical checker itself.
  *
  * **Why axe-core and not hand-written rules.** What is needed is a
@@ -60,6 +74,34 @@ export interface A11yResult {
 }
 
 /**
+ * Waits until entrance animations have played out.
+ *
+ * Dialogs and slide-ins fade in from `opacity: 0` (`--motion-pop`), and
+ * `toBeVisible()` is already satisfied while they do. axe then computes the
+ * contrast of half-transparent text and reports a `color-contrast` violation
+ * of a state nobody reads: the same dialog was green or red depending on how
+ * fast the runner was. What is checked is the **settled** view, and it is
+ * checked in full.
+ *
+ * Endless animations (a spinner) never finish and are therefore not waited
+ * for. A cancelled one rejects `finished`; the element is gone then, so there
+ * is nothing left to wait for.
+ */
+async function settleAnimations(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.effect?.getComputedTiming().endTime !== Infinity,
+        )
+        .map((animation) => animation.finished),
+    );
+  });
+}
+
+/**
  * Runs axe over the whole page and sorts the findings by severity.
  *
  * ⚠️ **`analyze()` hangs on two views when the preparation creates a
@@ -88,6 +130,8 @@ export interface A11yResult {
  * hangs on evidence instead of on this comment.
  */
 export async function scan(page: Page): Promise<A11yResult> {
+  await settleAnimations(page);
+
   const results = await new AxeBuilder({ page })
     .withTags([...TAGS])
     .exclude('iframe[sandbox]')
