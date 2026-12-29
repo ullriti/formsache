@@ -84,8 +84,8 @@ export interface A11yResult {
  * checked in full.
  *
  * Endless animations (a spinner) never finish and are therefore not waited
- * for. A cancelled one rejects `finished`; the element is gone then, so there
- * is nothing left to wait for.
+ * for. A cancelled one (element removed, transition retargeted) rejects
+ * `finished`, which must not fail the scan — hence `allSettled`.
  */
 async function settleAnimations(page: Page): Promise<void> {
   await page.evaluate(async () => {
